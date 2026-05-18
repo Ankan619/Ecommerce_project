@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>E-Commerce</title>
+</head>
+<body>
+
+<h1>Simple E-Commerce Website</h1>
+
+<button onclick="getProducts()">Load Products</button>
+
+<div id="products"></div>
+
+<script>
+
+async function getProducts() {
+
+  const response = await fetch('http://95.40.63.209:5000/products');
+
+  const data = await response.json();
+
+  document.getElementById('products').innerHTML =
+    JSON.stringify(data);
+}
+
+</script>
+
+</body>
+</html>
